@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zehra'ya Aşk Şiiri</title>
+  <style>
+    :root{
+      --lilac-1: #f3e8ff;
+      --lilac-2: #e0c8ff;
+      --lilac-3: #caa6ff;
+      --card-bg: rgba(255,255,255,0.08);
+      --card-border: rgba(255,255,255,0.14);
+      --text: #fff;
+      --muted: rgba(255,255,255,0.78);
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: linear-gradient(180deg, var(--lilac-1) 0%, var(--lilac-2) 45%, var(--lilac-3) 100%);
+      overflow:hidden;
+    }
+
+    /* Stars layer */
+    .stars {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .star {
+      position:absolute;
+      width:6px;
+      height:6px;
+      transform-origin:center;
+      opacity:0.95;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.9));
+    }
+    .star svg{ display:block; width:100%; height:100% }
+
+    /* subtle floating animation */
+    @keyframes floatY {
+      0% { transform: translateY(0) scale(1); opacity:0.9; }
+      50% { transform: translateY(-20px) scale(1.15); opacity:1; }
+      100% { transform: translateY(0) scale(1); opacity:0.9; }
+    }
+
+    /* center card */
+    .layout {
+      position:relative;
+      z-index: 10;
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 24px;
+      box-sizing:border-box;
+    }
+
+    .card {
+      width:100%;
+      max-width:1024px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 10px 40px rgba(35,20,60,0.25);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(6px) saturate(120%);
+      color:var(--text);
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+    }
+
+    header h1{
+      margin:0 0 6px 0;
+      font-size:28px;
+      letter-spacing: -0.02em;
+    }
+    header p{ margin:0; color:var(--muted); font-size:13px; }
+
+    .poem {
+      max-height:70vh;
+      overflow:auto;
+      padding-right:8px;
+      line-height:1.7;
+      font-size:16px;
+      color:var(--text);
+    }
+    .poem p { margin:0 0 10px 0; }
+
+    .aside {
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      align-items:center;
+      justify-content:flex-start;
+    }
+    .box {
+      width:100%;
+      background: rgba(255,255,255,0.04);
+      border-radius:12px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .controls { display:flex; gap:10px; margin-top:8px; flex-wrap:wrap; justify-content:center; }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color:var(--text);
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn:hover { transform: translateY(-3px); transition:transform .18s ease; }
+
+    .small { font-size:12px; color:var(--muted); margin-top:6px; }
+
+    footer { grid-column: 1 / -1; text-align:center; margin-top:8px; color:rgba(255,255,255,0.6); font-size:12px; }
+
+    /* responsive */
+    @media (max-width:900px){
+      .card { grid-template-columns: 1fr; padding:18px; }
+      .aside { order:2; }
+      .poem { order:1; max-height:55vh; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="layout">
+    <div class="card" role="main" aria-labelledby="title">
+      <div>
+        <header>
+          <h1 id="title">Zehra’ma — Aşk Şiiri</h1>
+          <p>Lila gökyüzünde dans eden yıldızlar. Şiir kalpten, her satırı sana.</p>
+        </header>
+
+        <main class="poem" id="poem">
+          <!-- Şiir satırları -->
+          <p>Gözlerin ufkumda doğan bir güneş</p>
+          <p>Kalbime her dokunuşun bin bir ateş</p>
+          <p>Adını anmak bile huzur getirir</p>
+          <p>Sensizlik içimde fırtına estirir</p>
+          <p>Ellerin uzansa, dünya cennete döner</p>
+          <p>Kalbim aşkınla yeniden hayat öğrenir</p>
+          <p>Seninle zaman durur, dertler biter</p>
+          <p>Yüreğimde sevdanla umutlar yeşerir</p>
+          <p>Gülüşün bahar, kokun gülistan</p>
+          <p>Sensiz kalan günlerim hep viran</p>
+          <p>Hayalin düşlerime nakış gibi işlenir</p>
+          <p>Sevdanla yanar kalbim, hiç sönmez, bilinir</p>
+          <p>Gökyüzünde ay bile senden ışık alır</p>
+          <p>Yıldızlar sana bakıp gıpta kalır</p>
+          <p>Bir tek seninle tamam bu ömür</p>
+          <p>Senin varlığınla derman bulur her gönül</p>
+          <p>Sana bakınca ruhum huzura erer</p>
+          <p>Her duamda ismin dillerde gezer</p>
+          <p>Senle başlar, senle biter gecem</p>
+          <p>Kalbimde sonsuza dek tek hecem</p>
+          <p>Aşkınla yanarım, külüm yine sen</p>
+          <p>Ruhumda yankılanır tek isim: Zehra’m ben</p>
+          <p>Gözlerim arar hep seni ufukta</p>
+          <p>Sevdam yazılıdır kalbimin kitabında</p>
+          <p>Ne şiir, ne söz, seni anlatmaya yetmez</p>
+          <p>Sensiz gönlüm bir an bile huzur etmez</p>
+          <p>Bir ömür seninle yaşamak dileğim</p>
+          <p>Zehra, sen benim en güzel gerçeğim</p>
+          <p>Kalbimin atışı seninle uyumlu</p>
+          <p>Her bakışın bana cennet kokulu</p>
+          <p>Sevdam sana zincir, kopmaz, çözülmez</p>
+          <p>Sana olan aşkım asla tükenmez</p>
+          <p>Gecelerim seninle yıldız dolu</p>
+          <p>Sabahım seninle güneşli, huzurlu</p>
+          <p>Her nefesimde senin ismin var</p>
+          <p>Sonsuza dek seveceğim, güzelim, canım yar 🌹</p>
+          <p>-</p>
+          <p>(Bu şiir sana, Zehra.)</p>
+        </main>
+      </div>
+
+      <aside class="aside" aria-label="Kontroller ve bilgiler">
+        <div class="box">
+          <strong style="color:#fff; display:block; margin-bottom:6px;">Zehra için özel</strong>
+          <div class="small">Şiiri kopyalayabilir, paylaşabilir veya müziği açabilirsin.</div>
+
+          <div class="controls" style="margin-top:12px;">
+            <button class="btn" id="copyBtn" title="Şiiri kopyala">📋 Şiiri Kopyala</button>
+
+            <!-- YouTube link button -->
+            <a class="btn" id="musicBtn" href="https://youtu.be/Yk30ho6TU5M?si=ThyRJFAkDTWiuD1h" target="_blank" rel="noopener noreferrer" title="YouTube'da aç">🎵 Müzik Aç</a>
+
+            <button class="btn" id="toPoemBtn" title="Şiire git">📜 Şiire Git</button>
+          </div>
+        </div>
+
+        <div class="box" style="padding:14px;">
+          <div style="font-weight:700; color:#fff; margin-bottom:8px;">Atmosfer</div>
+          <div class="small">Arka plan lila tonlu; yıldızlar hafifçe hareket eder. Romantik ve sakin bir his amaçlandı.</div>
+        </div>
+
+        <div class="box" style="padding:10px;">
+          <div style="font-size:12px; color:var(--muted)">Not: Tarayıcılar otomatik müzik oynatmayı engelleyebilir. Müzik butonu YouTube sayfasını yeni sekmede açar.</div>
+        </div>
+      </aside>
+
+      <footer>Hazırlandı — Zehra için ❤️</footer>
+    </div>
+  </div>
+
+<script>
+  // Create floating stars programmatically
+  (function createStars(){
+    const container = document.getElementById('stars');
+    const count = 36; // yıldız sayısı
+    for(let i=0;i<count;i++){
+      const el = document.createElement('div');
+      el.className = 'star';
+      const size = 4 + Math.random()*12;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = (Math.random()*100) + '%';
+      el.style.top = (Math.random()*100) + '%';
+      el.style.opacity = 0.6 + Math.random()*0.45;
+      el.style.transform = 'rotate(' + (Math.random()*360) + 'deg)';
+      el.style.animation = 'floatY ' + (6 + Math.random()*8) + 's ease-in-out ' + (Math.random()*3) + 's infinite';
+
+      // SVG star
+      el.innerHTML = '<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2l2.54 6.26L21 9.27l-5 3.73L17.08 21 12 17.77 6.92 21 8 13l-5-3.73 6.46-1.01L12 2z" fill="white"/></svg>';
+
+      container.appendChild(el);
+    }
+  })();
+
+  // copy poem
+  document.getElementById('copyBtn').addEventListener('click', async function(){
+    const poemEl = document.getElementById('poem');
+    // join paragraphs with newlines
+    const lines = Array.from(poemEl.querySelectorAll('p')).map(p=>p.textContent.trim()).join('\\n');
+    try {
+      await navigator.clipboard.writeText(lines);
+      this.textContent = '✅ Kopyalandı';
+      setTimeout(()=> this.textContent = '📋 Şiiri Kopyala', 1800);
+    } catch(e){
+      alert('Kopyalama başarısız. Tarayıcınız kısıtlıyor olabilir. Elle seçip kopyalayabilirsiniz.');
+    }
+  });
+
+  // scroll to poem
+  document.getElementById('toPoemBtn').addEventListener('click', function(){
+    document.getElementById('poem').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // small accessibility: pressing Enter on focused buttons triggers
+  document.querySelectorAll('.btn').forEach(b=>{
+    b.addEventListener('keydown', (e)=> { if(e.key==='Enter') b.click(); });
+  });
+
+  // prevent scroll bleed on mobile due to body overflow hidden -> allow card scroll
+  document.addEventListener('touchmove', function(e) {
+    // do nothing special — retained for future tweaks
+  }, {passive:true});
+</script>
+</body>
+</html>
